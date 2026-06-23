@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Harry Potter – Thế giới phù thủy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', 'Georgia', serif; }
+        body {
+            background: #0b0c1a;
+            min-height: 100vh;
+            color: #f0e6d0;
+            padding: 20px;
+            background-image: url('https://wallpapercave.com/wp/wp5727737.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            background-color: rgba(11,12,26,0.75);
+            position:relative;
+        }
+        body::before {
+            content:'';
+            position:fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background: rgba(0,0,0,0.4);
+            pointer-events:none;
+            z-index:0;
+        }
+        header {
+            text-align:center;
+            padding:40px 20px 30px;
+            border-bottom:3px solid #ffc107;
+            margin-bottom:40px;
+            position:relative;
+            z-index:1;
+            background: rgba(11,12,26,0.7);
+            backdrop-filter: blur(8px);
+            border-radius:0 0 60px 60px;
+            box-shadow:0 10px 40px rgba(255,193,7,0.2);
+            background-image: url('https://www.pngmart.com/files/22/Harry-Potter-PNG-Photos.png');
+            background-repeat:no-repeat;
+            background-position: right 20px center;
+            background-size:100px auto;
+        }
+        header h1 {
+            font-size:4rem;
+            font-weight:900;
+            letter-spacing:5px;
+            background:linear-gradient(45deg,#ffc107,#ff6f00);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            text-shadow:0 0 40px rgba(255,193,7,0.3);
+        }
+        header .subtitle {
+            font-size:1.4rem;
+            color:#b8a78d;
+            font-style:italic;
+            background:rgba(255,255,255,0.05);
+            padding:6px 40px;
+            border-radius:60px;
+            border:1px solid rgba(255,193,7,0.2);
+            display:inline-block;
+            margin-top:10px;
+        }
+        .quote-rotator {
+            margin-top:20px;
+            font-size:1.1rem;
+            color:#ffd966;
+            background:rgba(0,0,0,0.4);
+            padding:14px 25px;
+            border-radius:60px;
+            max-width:750px;
+            margin-left:auto;
+            margin-right:auto;
+            border-left:5px solid #ffc107;
+        }
+        .book-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+            gap:30px;
+            max-width:1200px;
+            margin:0 auto 50px;
+            position:relative;
+            z-index:1;
+        }
+        .book-card {
+            background:rgba(255,255,255,0.06);
+            backdrop-filter:blur(8px);
+            border-radius:28px;
+            padding:20px 15px 25px;
+            text-align:center;
+            cursor:pointer;
+            transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+            border:1px solid rgba(255,193,7,0.15);
+            box-shadow:0 12px 35px rgba(0,0,0,0.5);
+            position:relative;
+            overflow:hidden;
+        }
+        .book-card::after {
+            content:'';
+            position:absolute;
+            top:-50%; left:-50%;
+            width:200%; height:200%;
+            background:conic-gradient(from 0deg, transparent, rgba(255,193,7,0.05), transparent, rgba(255,193,7,0.05), transparent);
+            animation:rotateGlow 12s linear infinite;
+            pointer-events:none;
+        }
+        @keyframes rotateGlow { 0%{transform:rotate(0);} 100%{transform:rotate(360deg);} }
+        .book-card:hover {
+            transform:translateY(-15px) scale(1.02);
+            background:rgba(255,193,7,0.1);
+            box-shadow:0 25px 50px rgba(255,193,7,0.25);
+            border-color:#ffc107;
+        }
+        .book-card img {
+            width:100%;
+            max-width:180px;
+            height:auto;
+            border-radius:18px;
+            box-shadow:0 12px 30px rgba(0,0,0,0.8);
+            transition:transform 0.4s;
+            aspect-ratio:2/3;
+            object-fit:cover;
+            border:2px solid rgba(255,193,7,0.2);
+            position:relative;
+            z-index:1;
+        }
+        .book-card:hover img {
+            transform:scale(1.04) rotate(-1deg);
+            border-color:#ffc107;
+        }
+        .book-card h3 {
+            margin:18px 0 6px;
+            font-size:1.15rem;
+            color:#ffc107;
+            position:relative;
+            z-index:1;
+        }
+        .book-card .book-year {
+            font-size:0.85rem;
+            color:#aaa;
+            background:rgba(255,255,255,0.08);
+            padding:4px 16px;
+            border-radius:30px;
+            border:1px solid #444;
+            position:relative;
+            z-index:1;
+        }
+        .book-card .book-pages {
+            font-size:0.8rem;
+            color:#888;
+            margin-top:6px;
+            position:relative;
+            z-index:1;
+        }
+        .quote-section {
+            max-width:900px;
+            margin:30px auto 50px;
+            padding:25px 35px;
+            background:rgba(0,0,0,0.4);
+            backdrop-filter:blur(6px);
+            border-radius:60px;
+            border:1px solid rgba(255,193,7,0.2);
+            text-align:center;
+            position:relative;
+            z-index:1;
+        }
+        .quote-section blockquote {
+            font-size:1.8rem;
+            font-style:italic;
+            color:#ffd966;
+            font-weight:300;
+            line-height:1.6;
+        }
+        .quote-section .author {
+            margin-top:12px;
+            color:#b8a78d;
+            font-weight:600;
+            letter-spacing:1px;
+        }
+        .games-section {
+            max-width:1100px;
+            margin:40px auto 30px;
+            background:rgba(0,0,0,0.5);
+            backdrop-filter:blur(10px);
+            border-radius:60px;
+            padding:35px 30px 45px;
+            border:1px solid rgba(255,193,7,0.15);
+            box-shadow:0 15px 40px rgba(0,0,0,0.6);
+            position:relative;
+            z-index:1;
+        }
+        .games-title {
+            text-align:center;
+            font-size:2.6rem;
+            font-weight:700;
+            color:#ffc107;
+            margin-bottom:30px;
+            text-shadow:0 0 20px rgba(255,193,7,0.2);
+        }
+        .games-tabs {
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:15px;
+            margin-bottom:35px;
+        }
+        .games-tabs button {
+            padding:14px 32px;
+            border:none;
+            border-radius:60px;
+            font-size:1.1rem;
+            font-weight:700;
+            background:rgba(255,255,255,0.05);
+            color:#b8a78d;
+            cursor:pointer;
+            transition:0.3s;
+            border:2px solid transparent;
+            backdrop-filter:blur(2px);
+        }
+        .games-tabs button i { margin-right:10px; }
+        .games-tabs button.active {
+            background:#ffc107;
+            color:#0b0c1a;
+            border-color:#ffc107;
+            transform:scale(1.05);
+            box-shadow:0 0 30px rgba(255,193,7,0.3);
+        }
+        .games-tabs button:hover:not(.active) {
+            background:rgba(255,193,7,0.15);
+            border-color:#ffc107;
+            color:#fff;
+        }
+        .game-panel {
+            display:none;
+            animation:fadeSlide 0.5s ease;
+        }
+        .game-panel.active { display:block; }
+        @keyframes fadeSlide { 0%{opacity:0;transform:translateY(20px);} 100%{opacity:1;transform:translateY(0);} }
+
+        /* QUIZ */
+        .question-box {
+            background:rgba(0,0,0,0.4);
+            border-radius:30px;
+            padding:22px 28px;
+            margin-bottom:22px;
+            border-left:6px solid #ffc107;
+        }
+        .question-box p {
+            font-size:1.2rem;
+            font-weight:600;
+            margin-bottom:14px;
+        }
+        .options-grid {
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+        }
+        .options-grid button {
+            padding:10px 24px;
+            border-radius:60px;
+            border:2px solid #555;
+            background:rgba(255,255,255,0.03);
+            color:#ddd;
+            font-size:1rem;
+            cursor:pointer;
+            transition:0.25s;
+            flex:1 0 auto;
+            max-width:240px;
+            font-weight:500;
+        }
+        .options-grid button:hover:not(:disabled) {
+            background:rgba(255,193,7,0.15);
+            border-color:#ffc107;
+            transform:scale(1.02);
+        }
+        .options-grid button.correct { background:#2e7d32; border-color:#66bb6a; color:#fff; }
+        .options-grid button.wrong { background:#c62828; border-color:#ef5350; color:#fff; }
+        .options-grid button:disabled { cursor:not-allowed; opacity:0.7; }
+        .quiz-result {
+            text-align:center;
+            font-size:1.8rem;
+            font-weight:700;
+            color:#ffd966;
+            margin:25px 0 15px;
+        }
+        .btn-reset {
+            background:#ffc107;
+            color:#0b0c1a;
+            border:none;
+            padding:14px 42px;
+            border-radius:60px;
+            font-weight:700;
+            font-size:1.1rem;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 4px 15px rgba(255,193,7,0.3);
+        }
+        .btn-reset:hover { transform:scale(1.05); box-shadow:0 8px 25px rgba(255,193,7,0.5); }
+
+        /* MATCH */
+        .match-container {
+            display:flex;
+            flex-wrap:wrap;
+            gap:35px;
+            justify-content:center;
+            margin:20px 0 30px;
+        }
+        .match-col {
+            flex:1 1 220px;
+            min-width:170px;
+        }
+        .match-col h4 {
+            text-align:center;
+            color:#ffc107;
+            margin-bottom:18px;
+            font-size:1.3rem;
+            border-bottom:2px dashed #ffc10755;
+            padding-bottom:10px;
+        }
+        .match-item {
+            background:rgba(255,255,255,0.04);
+            padding:12px 18px;
+            border-radius:18px;
+            margin-bottom:14px;
+            cursor:pointer;
+            border:2px solid transparent;
+            transition:0.25s;
+            text-align:center;
+            font-weight:500;
+            color:#ddd;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            justify-content:center;
+        }
+        .match-item:hover {
+            background:rgba(255,193,7,0.08);
+            border-color:#ffc10744;
+        }
+        .match-item.selected {
+            border-color:#ffc107;
+            background:rgba(255,193,7,0.15);
+            box-shadow:0 0 20px rgba(255,193,7,0.1);
+        }
+        .match-item.matched {
+            background:#1b5e20;
+            border-color:#66bb6a;
+            color:#a5d6a7;
+            cursor:default;
+            opacity:0.8;
+        }
+        .match-item.wrong-pair {
+            animation:shake 0.4s ease;
+            border-color:#ef5350;
+            background:#4a1515;
+        }
+        @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-12px);} 75%{transform:translateX(12px);} }
+        .match-feedback {
+            text-align:center;
+            font-size:1.4rem;
+            font-weight:700;
+            color:#ffd966;
+            margin:15px 0;
+        }
+        .match-item img {
+            width:40px;
+            height:40px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        /* FIND */
+        .find-grid {
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:14px;
+            max-width:380px;
+            margin:15px auto;
+        }
+        .find-cell {
+            aspect-ratio:1;
+            background:rgba(255,255,255,0.04);
+            border-radius:20px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:2.8rem;
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+            cursor:pointer;
+            transition:0.25s;
+            border:2px solid #333;
+            user-select:none;
+        }
+        .find-cell:hover { border-color:#ffc107; transform:scale(1.04); }
+        .find-cell.found { background:#1b5e20; border-color:#66bb6a; animation:pop 0.4s ease; }
+        .find-cell.wrong { background:#4a1515; border-color:#ef5350; animation:shake 0.3s ease; }
+        @keyframes pop { 0%{transform:scale(0.8);} 50%{transform:scale(1.2);} 100%{transform:scale(1);} }
+        .find-status {
+            text-align:center;
+            font-size:1.2rem;
+            margin:12px 0;
+        }
+        .find-status span { font-weight:700; color:#ffc107; }
+        .find-hint {
+            text-align:center;
+            font-style:italic;
+            color:#b8a78d;
+            margin-bottom:10px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position:fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background:rgba(0,0,0,0.85);
+            backdrop-filter:blur(12px);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            z-index:999;
+            padding:20px;
+            animation:fadeIn 0.4s ease;
+        }
+        .modal-overlay.active { display:flex; }
+        @keyframes fadeIn { from{opacity:0;transform:scale(0.95);} to{opacity:1;transform:scale(1);} }
+        .modal-box {
+            background:linear-gradient(145deg,#1e1e30,#2a2a42);
+            max-width:800px;
+            width:100%;
+            border-radius:50px;
+            padding:40px 35px;
+            position:relative;
+            box-shadow:0 40px 80px rgba(0,0,0,0.8);
+            border:2px solid #ffc10777;
+            display:flex;
+            flex-wrap:wrap;
+            gap:35px;
+            align-items:center;
+            animation:slideUp 0.4s ease;
+            background-image:url('https://www.pngmart.com/files/22/Harry-Potter-PNG-Photos.png');
+            background-repeat:no-repeat;
+            background-position:right bottom;
+            background-size:120px auto;
+            background-blend-mode:overlay;
+            background-color:rgba(30,30,48,0.95);
+        }
+        @keyframes slideUp { from{transform:translateY(50px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+        .modal-box .modal-close {
+            position:absolute;
+            top:14px;
+            right:24px;
+            font-size:2.8rem;
+            color:#aaa;
+            cursor:pointer;
+            transition:0.25s;
+            background:none;
+            border:none;
+        }
+        .modal-box .modal-close:hover { color:#ffc107; transform:rotate(90deg) scale(1.1); }
+        .modal-box .modal-img {
+            flex:0 0 200px;
+            text-align:center;
+        }
+        .modal-box .modal-img img {
+            width:100%;
+            max-width:200px;
+            border-radius:28px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.7);
+            aspect-ratio:2/3;
+            object-fit:cover;
+            border:3px solid #ffc10777;
+            transition:transform 0.3s;
+        }
+        .modal-box .modal-img img:hover { transform:scale(1.03); }
+        .modal-box .modal-info {
+            flex:1;
+            min-width:200px;
+        }
+        .modal-box .modal-info h2 {
+            font-size:2.4rem;
+            color:#ffc107;
+            margin-bottom:8px;
+        }
+        .modal-box .modal-info .meta {
+            color:#b8a78d;
+            font-size:1rem;
+            display:flex;
+            flex-wrap:wrap;
+            gap:15px;
+            margin-bottom:16px;
+        }
+        .modal-box .modal-info .meta span {
+            background:#33334a;
+            padding:5px 20px;
+            border-radius:40px;
+            border:1px solid #444;
+        }
+        .modal-box .modal-info .desc {
+            line-height:1.8;
+            color:#ddd;
+            font-size:1rem;
+            background:rgba(0,0,0,0.3);
+            padding:18px 22px;
+            border-radius:25px;
+            border-left:6px solid #ffc107;
+        }
+        .modal-box .modal-info .quote {
+            margin-top:18px;
+            font-style:italic;
+            color:#ffd966;
+            padding:14px 18px;
+            background:rgba(255,193,7,0.06);
+            border-radius:18px;
+            border:1px dashed #ffc10744;
+        }
+
+        footer {
+            text-align:center;
+            padding:30px 0 15px;
+            border-top:2px solid #2a2a42;
+            color:#888;
+            font-size:0.95rem;
+            max-width:1200px;
+            margin:30px auto 0;
+            position:relative;
+            z-index:1;
+        }
+        footer i { color:#ffc107; }
+
+        @media (max-width:640px) {
+            header h1 { font-size:2.6rem; }
+            header { background-size:60px auto; }
+            .book-grid { gap:20px; }
+            .modal-box { flex-direction:column; text-align:center; padding:25px 18px; }
+            .modal-box .modal-img { flex:unset; }
+            .modal-box .modal-img img { max-width:150px; }
+            .games-tabs button { padding:8px 16px; font-size:0.85rem; }
+            .quote-section blockquote { font-size:1.2rem; }
+            .match-container { flex-direction:column; align-items:stretch; }
+            .match-item { justify-content:center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <h1>⚡ Harry Potter</h1>
+    <div class="subtitle">✦ Thế giới phù thủy kỳ diệu ✦</div>
+    <div class="quote-rotator" id="quoteRotator">
+        <i class="fas fa-quote-left" style="color:#ffc107; margin-right:10px;"></i>
+        <span id="rotatingQuote">“Chúng ta không cần phép thuật để thay đổi thế giới...”</span>
+    </div>
+</header>
+
+<!-- ===== GRID SÁCH ===== -->
+<div class="book-grid" id="bookGrid"></div>
+
+<!-- ===== TRÍCH DẪN ===== -->
+<div class="quote-section">
+    <blockquote>“Sự thật là một điều đẹp đẽ và đáng sợ, và vì thế nó phải được đối xử với sự tôn trọng.”</blockquote>
+    <div class="author">— Albus Dumbledore</div>
+</div>
+
+<!-- ===== TRÒ CHƠI ===== -->
+<div class="games-section">
+    <div class="games-title"><i class="fas fa-gamepad"></i> Thử thách trí tuệ</div>
+    <div class="games-tabs">
+        <button class="active" data-tab="quiz"><i class="fas fa-brain"></i> Đố vui</button>
+        <button data-tab="match"><i class="fas fa-handshake"></i> Ghép cặp</button>
+        <button data-tab="find"><i class="fas fa-search"></i> Tìm nhân vật</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="game-panel active" id="panel-quiz">
+        <div id="quizContainer"></div>
+        <div class="quiz-result" id="quizResult"></div>
+        <button class="btn-reset" id="resetQuiz"><i class="fas fa-redo"></i> Làm lại</button>
+    </div>
+
+    <!-- GHÉP CẶP -->
+    <div class="game-panel" id="panel-match">
+        <div class="match-container" id="matchContainer"></div>
+        <div class="match-feedback" id="matchFeedback"></div>
+        <button class="btn-reset" id="resetMatch"><i class="fas fa-redo"></i> Chơi lại</button>
+    </div>
+
+    <!-- TÌM NHÂN VẬT -->
+    <div class="game-panel" id="panel-find">
+        <div class="find-hint" id="findHint">🔍 Tìm <strong>Harry Potter</strong> trong lưới bên dưới</div>
+        <div class="find-grid" id="findGrid"></div>
+        <div class="find-status">
+            Điểm: <span id="findScore">0</span> &nbsp;|&nbsp; Lượt: <span id="findAttempts">0</span>/5
+        </div>
+        <button class="btn-reset" id="resetFind"><i class="fas fa-redo"></i> Chơi lại</button>
+    </div>
+</div>
+
+<!-- ===== MODAL POP-UP ===== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div class="modal-img">
+            <img id="modalImg" src="" alt="Bìa sách">
+        </div>
+        <div class="modal-info">
+            <h2 id="modalTitle">Tên sách</h2>
+            <div class="meta">
+                <span id="modalYear"><i class="far fa-calendar-alt"></i> Năm</span>
+                <span id="modalPages"><i class="far fa-file-alt"></i> Trang</span>
+            </div>
+            <div class="desc" id="modalDesc">Mô tả chi tiết.</div>
+            <div class="quote" id="modalQuote">✨ Trích dẫn nổi bật.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p><i class="fas fa-crown"></i> Được tạo với 1000% sức mạnh não bộ & tình yêu dành cho Harry Potter &nbsp;|&nbsp; <i class="fas fa-heart" style="color:#ffc107;"></i> 2026</p>
+</footer>
+
+<script>
+    // ============================================================
+    // 1. DỮ LIỆU SÁCH – ẢNH TỪ WIKIPEDIA (luôn hoạt động)
+    // ============================================================
+    const books = [{
+        id: 1,
+        title: "Harry Potter và Hòn đá Phù thủy",
+        year: "1997",
+        pages: "223",
+        img: "https://upload.wikimedia.org/wikipedia/en/7/7a/Harry_Potter_and_the_Philosopher%27s_Stone.jpg",
+        desc: "Cuốn sách đầu tiên mở đầu cuộc hành trình của Harry Potter tại trường Hogwarts. Harry khám phá thân phận thật sự của mình, kết bạn với Ron và Hermione, và đối mặt với bí mật về hòn đá phù thủy.",
+        quote: "“Không phải phép thuật làm nên chúng ta, mà là những lựa chọn của chúng ta.”"
+    }, {
+        id: 2,
+        title: "Harry Potter và Phòng chứa Bí mật",
+        year: "1998",
+        pages: "251",
+        img: "https://upload.wikimedia.org/wikipedia/en/5/57/Harry_Potter_and_the_Chamber_of_Secrets.jpg",
+        desc: "Năm học thứ hai, Harry phải đối mặt với lời nguyền của phòng chứa bí mật. Một căn phòng bí ẩn được mở ra, và một sinh vật cổ xưa đe dọa tất cả học sinh phù thủy.",
+        quote: "“Hãy luôn nhìn vào mắt rắn, nhưng đừng chớp mắt.”"
+    }, {
+        id: 3,
+        title: "Harry Potter và Tên tù nhân ngục Azkaban",
+        year: "1999",
+        pages: "317",
+        img: "https://upload.wikimedia.org/wikipedia/en/a/a8/Harry_Potter_and_the_Prisoner_of_Azkaban.jpg",
+        desc: "Harry biết rằng Sirius Black, một kẻ sát nhân từng phản bội bố mẹ cậu, đã vượt ngục Azkaban và đang truy lùng cậu. Nhưng sự thật đằng sau câu chuyện còn đau lòng hơn thế.",
+        quote: "“Hạnh phúc có thể được tìm thấy ngay cả trong những thời điểm tăm tối nhất, nếu ta biết bật đèn.”"
+    }, {
+        id: 4,
+        title: "Harry Potter và Chiếc cốc lửa",
+        year: "2000",
+        pages: "636",
+        img: "https://upload.wikimedia.org/wikipedia/en/8/88/Harry_Potter_and_the_Goblet_of_Fire.jpg",
+        desc: "Giải đấu Tam Pháp Thuật được tổ chức tại Hogwarts, và Harry bất ngờ bị chọn làm nhà vô địch. Cậu phải vượt qua ba thử thách chết người, đồng thời đối mặt với sự trở lại của Chúa tể Hắc ám.",
+        quote: "“Điều quan trọng không phải là chúng ta sinh ra như thế nào, mà là chúng ta trở thành gì.”"
+    }, {
+        id: 5,
+        title: "Harry Potter và Hội Phượng Hoàng",
+        year: "2003",
+        pages: "766",
+        img: "https://upload.wikimedia.org/wikipedia/en/8/83/Harry_Potter_and_the_Order_of_the_Phoenix.jpg",
+        desc: "Harry trở lại Hogwarts trong bối cảnh Bộ Pháp thuật phủ nhận sự trở lại của Voldemort. Cậu cùng các bạn thành lập Đội quân Dumbledore để tự học phép thuật phòng thủ.",
+        quote: "“Sự khác biệt giữa con người và quái vật là lòng tin.”"
+    }, {
+        id: 6,
+        title: "Harry Potter và Hoàng tử lai",
+        year: "2005",
+        pages: "607",
+        img: "https://upload.wikimedia.org/wikipedia/en/a/a4/Harry_Potter_and_the_Half-Blood_Prince.jpg",
+        desc: "Harry tìm thấy cuốn sách giáo khoa cũ của một học sinh bí ẩn mang tên 'Hoàng tử lai'. Những ghi chép trong đó giúp cậu trở nên xuất sắc hơn, nhưng cũng hé lộ những bí mật về quá khứ của Voldemort.",
+        quote: "“Đừng thương hại người chết, hãy thương hại người sống.”"
+    }, {
+        id: 7,
+        title: "Harry Potter và Bảo bối Tử thần",
+        year: "2007",
+        pages: "704",
+        img: "https://upload.wikimedia.org/wikipedia/en/a/a9/Harry_Potter_and_the_Deathly_Hallows.jpg",
+        desc: "Cuộc chiến cuối cùng giữa Harry và Voldemort. Harry, Ron và Hermione rời bỏ Hogwarts để truy tìm và tiêu diệt các Trường sinh linh giá, trong khi thế giới phù thủy chìm vào bóng tối.",
+        quote: "“Cái chết không là gì cả. Nó chỉ là một cuộc phiêu lưu vĩ đại tiếp theo.”"
+    }];
+
+    // ============================================================
+    // 2. HIỂN THỊ SÁCH & MODAL
+    // ============================================================
+    const gridEl = document.getElementById('bookGrid');
+    books.forEach(book => {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.innerHTML = `
+            <img src="${book.img}" alt="${book.title}" loading="lazy">
+            <h3>${book.title}</h3>
+            <span class="book-year"><i class="far fa-calendar-alt"></i> ${book.year}</span>
+            <div class="book-pages"><i class="far fa-file-alt"></i> ${book.pages} trang</div>
+        `;
+        card.addEventListener('click', () => openModal(book));
+        gridEl.appendChild(card);
+    });
+
+    const overlay = document.getElementById('modalOverlay');
+    const closeBtn = document.getElementById('modalClose');
+    const mImg = document.getElementById('modalImg');
+    const mTitle = document.getElementById('modalTitle');
+    const mYear = document.getElementById('modalYear');
+    const mPages = document.getElementById('modalPages');
+    const mDesc = document.getElementById('modalDesc');
+    const mQuote = document.getElementById('modalQuote');
+
+    function openModal(book) {
+        mImg.src = book.img;
+        mImg.alt = book.title;
+        mTitle.textContent = book.title;
+        mYear.innerHTML = `<i class="far fa-calendar-alt"></i> ${book.year}`;
+        mPages.innerHTML = `<i class="far fa-file-alt"></i> ${book.pages} trang`;
+        mDesc.textContent = book.desc;
+        mQuote.textContent = book.quote;
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ============================================================
+    // 3. ROTATOR TRÍCH DẪN
+    // ============================================================
+    const quotes = [
+        "“Chúng ta không cần phép thuật để thay đổi thế giới... chúng ta đã mang mọi phép thuật cần thiết bên trong mình.”",
+        "“Đôi khi, con đường đúng đắn không phải là con đường dễ dàng nhất.”",
+        "“Sự thật là một điều đẹp đẽ và đáng sợ, và vì thế nó phải được đối xử với sự tôn trọng.”",
+        "“Không có gì sai khi thấy thoải mái trong sự tầm thường.”",
+        "“Những gì chúng ta mất cuối cùng sẽ được tìm lại, miễn là chúng ta không bao giờ từ bỏ.”"
+    ];
+    let quoteIdx = 0;
+    const quoteSpan = document.getElementById('rotatingQuote');
+    setInterval(() => {
+        quoteIdx = (quoteIdx + 1) % quotes.length;
+        quoteSpan.textContent = quotes[quoteIdx];
+    }, 6000);
+
+    // ============================================================
+    // 4. CHUYỂN TAB
+    // ============================================================
+    const tabs = document.querySelectorAll('.games-tabs button');
+    const panels = {
+        quiz: document.getElementById('panel-quiz'),
+        match: document.getElementById('panel-match'),
+        find: document.getElementById('panel-find')
+    };
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const tab = btn.dataset.tab;
+            Object.keys(panels).forEach(k => {
+                panels[k].classList.toggle('active', k === tab);
+            });
+        });
+    });
+
+    // ============================================================
+    // 5. QUIZ
+    // ============================================================
+    const quizData = [
+        { q: "Nhà của Harry Potter tại Hogwarts là?", opts: ["Gryffindor","Slytherin","Ravenclaw","Hufflepuff"], ans:0 },
+        { q: "Tên con cú của Harry là gì?", opts: ["Hedwig","Pigwidgeon","Errol","Crookshanks"], ans:0 },
+        { q: "Ai là người bảo vệ Harry trong tập đầu tiên?", opts: ["Sirius Black","Rubeus Hagrid","Remus Lupin","Albus Dumbledore"], ans:1 },
+        { q: "Vũ khí giết chết Basilisk là gì?", opts: ["Giáo","Gươm Gryffindor","Mũi tên","Răng Basilisk"], ans:1 },
+        { q: "Bộ phận nào của Voldemort được giấu trong nhà của Gaunt?", opts: ["Nhẫn","Cúp","Bùa","Huy chương"], ans:0 }
+    ];
+
+    let quizAnsweredAll = false;
+    let quizScore = 0;
+    const qContainer = document.getElementById('quizContainer');
+
+    function renderQuiz() {
+        qContainer.innerHTML = '';
+        quizScore = 0;
+        quizAnsweredAll = false;
+        document.getElementById('quizResult').textContent = '';
+
+        quizData.forEach((item, idx) => {
+            const box = document.createElement('div');
+            box.className = 'question-box';
+            box.innerHTML = `<p><strong>Câu ${idx+1}:</strong> ${item.q}</p><div class="options-grid" data-q="${idx}"></div>`;
+            qContainer.appendChild(box);
+
+            const optGrid = box.querySelector('.options-grid');
+            item.opts.forEach((opt, oi) => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.dataset.opt = oi;
+                btn.addEventListener('click', () => handleQuiz(idx, oi, btn));
+                optGrid.appendChild(btn);
+            });
+        });
+    }
+
+    function handleQuiz(qIdx, chosen, btn) {
+        if (quizAnsweredAll) return;
+        const q = quizData[qIdx];
+        const allBtns = btn.parentElement.querySelectorAll('button');
+        allBtns.forEach(b => b.disabled = true);
+
+        const correct = (chosen === q.ans);
+        if (correct) quizScore++;
+
+        allBtns.forEach((b, i) => {
+            if (i === q.ans) b.classList.add('correct');
+            else if (i === chosen && !correct) b.classList.add('wrong');
+        });
+
+        const allDisabled = document.querySelectorAll('.options-grid button:disabled');
+        if (allDisabled.length === quizData.length * 4) {
+            quizAnsweredAll = true;
+            document.getElementById('quizResult').textContent = `🏆 Bạn đúng ${quizScore}/${quizData.length} câu!`;
+        }
+    }
+
+    document.getElementById('resetQuiz').addEventListener('click', renderQuiz);
+    renderQuiz();
+
+    // ============================================================
+    // 6. GHÉP CẶP – có ảnh nhân vật
+    // ============================================================
+    const matchData = [
+        { char: "Harry Potter", desc: "Cậu bé sống sót", img: "https://upload.wikimedia.org/wikipedia/en/6/6b/Harry_Potter_character_poster.jpg" },
+        { char: "Hermione Granger", desc: "Cô bạn thông minh", img: "https://upload.wikimedia.org/wikipedia/en/d/d3/Hermione_Granger_poster.jpg" },
+        { char: "Ron Weasley", desc: "Người bạn thân nhất", img: "https://upload.wikimedia.org/wikipedia/en/5/5e/Ron_Weasley_poster.jpg" },
+        { char: "Albus Dumbledore", desc: "Hiệu trưởng tài ba", img: "https://upload.wikimedia.org/wikipedia/en/2/2b/Dumbledore_%28HBP%29.jpg" }
+    ];
+
+    let matchState = { selected: null, matched: 0 };
+    let matchLock = false;
+
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function renderMatch() {
+        const container = document.getElementById('matchContainer');
+        container.innerHTML = '';
+        const leftCol = document.createElement('div');
+        leftCol.className = 'match-col';
+        leftCol.innerHTML = '<h4>🧙 Nhân vật</h4>';
+        const rightCol = document.createElement('div');
+        rightCol.className = 'match-col';
+        rightCol.innerHTML = '<h4>📜 Mô tả</h4>';
+
+        const shuffledChars = shuffle([...matchData]);
+        const shuffledDescs = shuffle([...matchData.map(d => d.desc)]);
+
+        shuffledChars.forEach((item) => {
+            const el = document.createElement('div');
+            el.className = 'match-item';
+            el.dataset.type = 'char';
+            el.innerHTML = `<img src="${item.img}" alt="${item.char}"> ${item.char}`;
+            el.addEventListener('click', () => handleMatchClick(el, 'char'));
+            leftCol.appendChild(el);
+        });
+
+        shuffledDescs.forEach((desc) => {
+            const el = document.createElement('div');
+            el.className = 'match-item';
+            el.dataset.type = 'desc';
+            el.textContent = desc;
+            el.addEventListener('click', () => handleMatchClick(el, 'desc'));
+            rightCol.appendChild(el);
+        });
+
+        container.appendChild(leftCol);
+        container.appendChild(rightCol);
+        matchState.selected = null;
+        matchState.matched = 0;
+        document.getElementById('matchFeedback').textContent = '';
+        matchLock = false;
+    }
+
+    function handleMatchClick(el, type) {
+        if (matchLock || el.classList.contains('matched')) return;
+
+        if (!matchState.selected) {
+            el.classList.add('selected');
+            matchState.selected = { el, type };
+            return;
+        }
+
+        if (matchState.selected.el === el) {
+            el.classList.remove('selected');
+            matchState.selected = null;
+            return;
+        }
+
+        const first = matchState.selected;
+        const second = { el, type };
+
+        // Lấy tên nhân vật từ phần tử bên trái (có chứa ảnh) hoặc mô tả
+        let charName = '';
+        let descText = '';
+        if (first.type === 'char') {
+            charName = first.el.textContent.trim();
+            descText = second.el.textContent.trim();
+        } else {
+            charName = second.el.textContent.trim();
+            descText = first.el.textContent.trim();
+        }
+        // Tìm cặp đúng
+        const correctPair = matchData.find(d => d.char === charName && d.desc === descText);
+        const isMatch = !!correctPair;
+
+        first.el.classList.remove('selected');
+
+        if (isMatch) {
+            first.el.classList.add('matched');
+            second.el.classList.add('matched');
+            matchState.matched++;
+            document.getElementById('matchFeedback').textContent = `✅ Đúng! (${matchState.matched}/${matchData.length})`;
+            if (matchState.matched === matchData.length) {
+                document.getElementById('matchFeedback').textContent = '🎉 Bạn đã ghép đúng tất cả!';
+            }
+        } else {
+            first.el.classList.add('wrong-pair');
+            second.el.classList.add('wrong-pair');
+            document.getElementById('matchFeedback').textContent = '❌ Sai rồi, thử lại!';
+            matchLock = true;
+            setTimeout(() => {
+                first.el.classList.remove('wrong-pair');
+                second.el.classList.remove('wrong-pair');
+                matchLock = false;
+            }, 700);
+        }
+        matchState.selected = null;
+    }
+
+    document.getElementById('resetMatch').addEventListener('click', renderMatch);
+    renderMatch();
+
+    // ============================================================
+    // 7. TÌM NHÂN VẬT – vẫn dùng emoji để tránh ảnh bị lỗi
+    // ============================================================
+    const findEmojis = ['⚡','🪄','🧙','🦉','🐍','🦁','🦅','🦡','🧹','📚','🏰','🐉','🧛','🧝','🧟','🔮'];
+    let findTarget = 'Harry Potter';
+    let findGridState = [];
+    let findScore = 0;
+    let findAttempts = 0;
+    const MAX_FIND = 5;
+    let findGameOver = false;
+
+    function initFind() {
+        findScore = 0;
+        findAttempts = 0;
+        findGameOver = false;
+        document.getElementById('findScore').textContent = '0';
+        document.getElementById('findAttempts').textContent = '0';
+        document.getElementById('findHint').innerHTML = `🔍 Tìm <strong>Harry Potter</strong> trong lưới bên dưới`;
+
+        const grid = document.getElementById('findGrid');
+        grid.innerHTML = '';
+        const targetEmoji = '⚡';
+        const others = findEmojis.filter(e => e !== targetEmoji);
+        let cells = [];
+        const targetPos = Math.floor(Math.random() * 16);
+        for (let i = 0; i < 16; i++) {
+            if (i === targetPos) {
+                cells.push({ emoji: targetEmoji, isTarget: true });
+            } else {
+                const randEmoji = others[Math.floor(Math.random() * others.length)];
+                cells.push({ emoji: randEmoji, isTarget: false });
+            }
+        }
+        findGridState = cells;
+
+        cells.forEach((cell, idx) => {
+            const div = document.createElement('div');
+            div.className = 'find-cell';
+            div.textContent = cell.emoji;
+            div.dataset.idx = idx;
+            div.addEventListener('click', () => handleFindClick(idx, div));
+            grid.appendChild(div);
+        });
+    }
+
+    function handleFindClick(idx, cell) {
+        if (findGameOver) return;
+        if (findAttempts >= MAX_FIND) {
+            findGameOver = true;
+            alert('Bạn đã hết lượt! Nhấn "Chơi lại" để thử sức.');
+            return;
+        }
+        if (cell.classList.contains('found') || cell.classList.contains('wrong')) return;
+
+        findAttempts++;
+        document.getElementById('findAttempts').textContent = findAttempts;
+
+        const data = findGridState[idx];
+        if (data.isTarget) {
+            findScore++;
+            document.getElementById('findScore').textContent = findScore;
+            cell.classList.add('found');
+            cell.textContent = '✅';
+            findGameOver = true;
+            setTimeout(() => alert(`🎉 Bạn đã tìm thấy ${findTarget}! Điểm: ${findScore}`), 300);
+        } else {
+            cell.classList.add('wrong');
+            setTimeout(() => cell.classList.remove('wrong'), 400);
+        }
+
+        if (findAttempts >= MAX_FIND && findScore === 0) {
+            findGameOver = true;
+            setTimeout(() => alert(`😅 Hết lượt! Nhân vật cần tìm là ${findTarget}.`), 300);
+        }
+    }
+
+    document.getElementById('resetFind').addEventListener('click', initFind);
+    initFind();
+
+    console.log('⚡ Harry Potter – Đã thêm rất nhiều ảnh!');
+</script>
+</body>
+</html>
